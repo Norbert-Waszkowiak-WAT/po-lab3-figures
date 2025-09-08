@@ -1,14 +1,18 @@
 #include "line.h"
 #include <sstream>
 
-Line::Line() : a(0,0), b(0,0) {}
-Line::Line(Point a_, Point b_) : a(a_), b(b_) {}
+Line::Line() : a(Point()), b(Point()) {}
+
+Line::Line(Point a, Point b) : a(a), b(b) {}
+
 Line::Line(const Line& other) : a(other.a), b(other.b) {}
 
 bool Line::equals(const Line& other) const {
-    bool sameOrder  = a.equals(other.getA()) && b.equals(other.getB());
-    bool swapOrder  = a.equals(other.getB()) && b.equals(other.getA());
-    return sameOrder || swapOrder;
+    return a.equals(other.a) && b.equals(other.b);
+}
+
+bool Line::operator==(const Line& other) const {
+    return equals(other);
 }
 
 void Line::flip() {
@@ -16,13 +20,13 @@ void Line::flip() {
     b.flip();
 }
 
-void Line::move(double dx, double dy) {
-    a.move(dx, dy);
-    b.move(dx, dy);
+void Line::move(double x, double y) {
+    a.move(x, y);
+    b.move(x, y);
 }
 
 std::string Line::toString() const {
-    std::ostringstream os;
-    os << "Line(" << a.toString() << ", " << b.toString() << ")";
-    return os.str();
+    std::ostringstream oss;
+    oss << "Line(" << a.toString() << ", " << b.toString() << ")";
+    return oss.str();
 }

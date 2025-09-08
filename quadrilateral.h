@@ -1,6 +1,7 @@
+// quadrilateral.h
 #pragma once
-#include <string>
 #include "point.h"
+#include <string>
 
 class Quadrilateral {
     Point a, b, c, d;
@@ -11,16 +12,17 @@ public:
     Quadrilateral(const Quadrilateral& other);
 
     bool equals(const Quadrilateral& other) const;
-
-    void flip();
     void move(double x, double y);
-
-    double getSurface() const;  
+    void flip();
+    double getSurface() const;
     std::string toString() const;
 
-    // do ewentualnych testów/pomocy
     Point getA() const { return a; }
     Point getB() const { return b; }
     Point getC() const { return c; }
     Point getD() const { return d; }
 };
+
+inline bool operator==(const Quadrilateral& lhs, const Quadrilateral& rhs) {
+    return lhs.equals(rhs);
+}

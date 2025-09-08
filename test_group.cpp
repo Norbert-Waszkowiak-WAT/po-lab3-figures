@@ -1,6 +1,3 @@
-//
-// Created by nwaszkowiak on 26.11.24.
-//
 
 #include "catch_amalgamated.hpp"
 #include "group.h"
